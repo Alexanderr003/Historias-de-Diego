@@ -7,7 +7,11 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p vendor .claude/skills
 
-python3 - <<'PY' > /tmp/historias-vendor-plan.tsv
+# Plan en un temporal privado (no una ruta fija y predecible en /tmp) y borrado al salir.
+plan="$(mktemp "${TMPDIR:-/tmp}/historias-vendor-plan.XXXXXX")"
+trap 'rm -f "$plan"' EXIT
+
+python3 - <<'PY' > "$plan"
 import json
 lock=json.load(open('tools/vendor.lock.json'))
 for v in lock['vendor']:
@@ -36,6 +40,8 @@ while IFS=$'\t' read -r name repo commit skill_path; do
       echo "   (sin SKILL.md en $dir/$skill_path; no se enlaza)"
     fi
   fi
-done < /tmp/historias-vendor-plan.tsv
+done < "$plan"
 
 echo "Vendor listo. Recuerda: vendor/ y .claude/skills/ están gitignored; no commitear guías de Lemo ni Clawd."
+echo
+bash tools/audit-skills.sh

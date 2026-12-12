@@ -15,12 +15,16 @@ Scaffold inicial (2026-12-12): estructura, catálogo de herramientas auditado, d
 ## Cómo empezar
 
 ```sh
-npm install            # dependencias exactas + lockfile
+npm ci                 # dependencias exactas desde el lockfile (reproducible)
 npm run setup:vendor   # clona skills externas en vendor/ (commits fijados, sin auto-update)
+npm run audit:skills   # qué skills hay enlazadas y qué rutas de red/publicación proponen
 npm run smoke          # renderiza renders/prueba-1.mp4 (1080x1920, 6 s)
+npm run qa -- <mp4>    # QA con ffprobe: resolución, códec, duración, faststart
 ```
 
-Requisitos: Node 20+, ffmpeg 7+, Python 3.11+ (solo para librosa/Manim en fases posteriores), git.
+Requisitos: Node 20+, ffmpeg 6.1+ (verificado en 6.1; 7+ recomendado), Python 3.11+ (solo para
+librosa/Manim en fases posteriores), git. Para capturar escenas Three.js en headless hace falta
+además un Chromium; en las sesiones de Claude Code en la nube ya viene preinstalado.
 
 ## Reglas de oro
 

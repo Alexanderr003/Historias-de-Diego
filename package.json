@@ -9,7 +9,9 @@
   ],
   "scripts": {
     "setup:vendor": "bash tools/setup-vendor.sh",
-    "smoke": "node packages/render-core/src/smoke.mjs"
+    "smoke": "node packages/render-core/src/smoke.mjs",
+    "qa": "bash tools/qa-video.sh",
+    "audit:skills": "bash tools/audit-skills.sh"
   },
   "engines": {
     "node": ">=20"

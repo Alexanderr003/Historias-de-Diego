@@ -4,10 +4,21 @@
     "deny": [
       "Read(./.env)",
       "Read(./.env.*)",
+      "Bash(cat ./.env*)",
       "Bash(curl * | sh)",
       "Bash(curl * | bash)",
-      "Bash(wget * | sh)"
+      "Bash(wget * | sh)",
+      "Bash(npm i -g *)",
+      "Bash(npm install -g *)",
+      "Bash(pch *)",
+      "Bash(* publish/upload_post.py *)",
+      "Bash(python3 publish/upload_post.py *)",
+      "Read(./vendor/**/CLAUDE.md)",
+      "Read(./vendor/**/AGENTS.md)"
     ]
   },
-  "_nota": "Skills externas en vendor/ con commits fijados; sin auto-update. Ver AGENTS.md."
+  "disabledMcpjsonServers": ["blender"],
+  "_nota": "Skills externas en vendor/ con commits fijados; sin auto-update. Ver AGENTS.md.",
+  "_nota_deny": "Las reglas con glob son un badén, no una verja: cubren la forma literal (el publicador de Video ShotCraft, el instalador de PixelFX, leer .env por Bash, la memoria anidada de vendor) pero no toda variante posible. El control real es la regla de AGENTS.md y revisar el SKILL.md antes de enlazar una skill: npm run audit:skills.",
+  "_nota_mcp": "disabledMcpjsonServers deja a blender desactivado aunque alguien copie .mcp.json.example a .mcp.json. Activarlo es decisión de Alexander, en local y con Blender instalado."
 }

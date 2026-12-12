@@ -26,4 +26,15 @@ Notas:
 - Instalado y verificado: dependencias npm exactas (three 0.187.0, react/react-dom 19.3.1, @react-three/fiber 9.8.2, @react-three/rapier 2.2.0, @react-three/postprocessing 3.2.2, vite 8.4.2, @types/three 0.187.0) con `package-lock.json`; `three` carga en Node.
 - `vendor/` clonado y limpio en commit fijado (completado 2026-12-12 con `npm run setup:vendor`): lemo-opuscar `439b98af08b04400f8fd8a8dd19cd773c0c96532`, pixelfx `5294518ce7c72e48b6100a744596e0acf57f2826` (skill enlazada en `.claude/skills/pixelfx`), video-shotcraft `24243efc76d8b73f5d21345f3bd077eb68ad7777` (skill enlazada en `.claude/skills/video-shotcraft`) y ClaudeAnimationBase `0ac8bf2b31942376cb6b8c4074715595d512acd2` (solo estudio).
 - No instalado a propósito: Remotion (peso/Chromium, fase 2), librosa (entorno científico pesado, fase 2), Manim (extra fase 3), Blender/Blender MCP (fase 4).
-- Prueba de humo: `renders/prueba-1.mp4` 1080x1920, 6,0 s, 30 fps, H.264 (canvas por software + ffmpeg; no hay Chromium en el entorno para capturar Three.js headless todavía).
+- Prueba de humo: `renders/prueba-1.mp4` 1080x1920, 6,0 s, 30 fps, H.264 (canvas por software + ffmpeg).
+
+## Revisión del scaffold (2026-12-12, sesión en la nube)
+
+Detalle y propuestas en `docs/revision-scaffold-2026-12-12.md`. Lo que cambia respecto a lo anotado arriba:
+
+- **Verificado de punta a punta**: `npm ci` (57 paquetes), `three` 187 carga en Node, los 4 commits de vendor se fijan, `npm run smoke` da 1080x1920 / 180 frames / 6,000 s / h264 yuv420p en 3 s, y dos renders seguidos son **byte a byte idénticos** (mismo sha256) con el mismo ffmpeg.
+- **Entorno probado**: Node 22.23.5, npm 10.9.9, **ffmpeg 6.1.1** (el README pedía 7+ sin necesitarlo), Python 3.13.
+- **La skill de Lemo Opuscar no se enlaza**: `skill_path` es `null` en el lockfile, pero existe en `vendor/lemo-opuscar/plugin/skills/lemo-opuscar/SKILL.md` (y se distribuye como plugin, con 101 estilos en `styles/`). La fase 1 la necesita; el cambio de `skill_path` está propuesto, no aplicado.
+- **Chromium sí está disponible** en sesiones de Claude Code en la nube (`/opt/pw-browsers/`), con Playwright compatible: la captura headless de Three.js se puede prototipar sin instalar nada.
+- **`vendor/` pesa 400 MB** (lemo-opuscar 257 MB, video-shotcraft 102 MB): `--filter=blob:none` no ahorra nada porque el checkout trae todos los blobs. Propuesta de `sparse-checkout` en la revisión.
+- **Las dos skills enlazadas proponen rutas que AGENTS.md prohíbe** (publicador de Upload-Post en ShotCraft, `curl | sh` + `pch publish` en PixelFX). Denegadas en `.claude/settings.json` y vigiladas por `npm run audit:skills`, que corre al final de `setup:vendor`.

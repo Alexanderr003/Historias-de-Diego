@@ -1,8 +1,8 @@
 // Prueba de humo determinista: canvas por software 1080x1920, 6 s a 30 fps,
 // frames RGB crudos a ffmpeg -> MP4 H.264 con texto (drawtext).
 // La animación es función pura de t con semilla fija: mismo código, mismo MP4.
-import { spawn } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -73,7 +73,29 @@ function frame(t) {
   return buf;
 }
 
-const font = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf';
+// Fuente de los rótulos: no cablear una ruta de distro concreta, o el render
+// falla en macOS u otra distro. Se prueba una lista y, si falla, fc-match.
+// DejaVu Sans (Bitstream Vera + Arev) está registrada en docs/licenses-manifest.yaml.
+function resolverFuente() {
+  if (process.env.HISTORIAS_FONT) return process.env.HISTORIAS_FONT;
+  const candidatas = [
+    '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',
+    '/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf',
+    '/usr/share/fonts/TTF/DejaVuSans-Bold.ttf',
+    '/opt/homebrew/share/fonts/DejaVuSans-Bold.ttf',
+    '/Library/Fonts/DejaVuSans-Bold.ttf',
+    '/System/Library/Fonts/Supplemental/Arial Bold.ttf',
+  ];
+  for (const ruta of candidatas) if (existsSync(ruta)) return ruta;
+  const fc = spawnSync('fc-match', ['-f', '%{file}', 'DejaVu Sans:bold'], { encoding: 'utf8' });
+  if (fc.status === 0 && fc.stdout && existsSync(fc.stdout.trim())) return fc.stdout.trim();
+  console.error(
+    'No encuentro una fuente para los rótulos. Instala DejaVu (Debian/Ubuntu: fonts-dejavu-core;\n' +
+    'macOS con Homebrew: brew install font-dejavu) o pasa la ruta en HISTORIAS_FONT.',
+  );
+  process.exit(1);
+}
+const font = resolverFuente();
 const draw = [
   `drawtext=fontfile=${font}:text='Historias de Diego':fontsize=96:fontcolor=white:borderw=3:bordercolor=black@0.55:x=(w-text_w)/2:y=1180:alpha='min(1,max(0,(t-0.4)/0.8))'`,
   `drawtext=fontfile=${font}:text='prueba 1':fontsize=64:fontcolor=0xFFD9A0:borderw=2:bordercolor=black@0.55:x=(w-text_w)/2:y=1320:alpha='min(1,max(0,(t-1.0)/0.8))'`,
@@ -84,6 +106,24 @@ const ff = spawn('ffmpeg', [
   '-i', '-', '-vf', draw, '-an', '-c:v', 'libx264', '-pix_fmt', 'yuv420p',
   '-crf', '18', '-preset', 'medium', '-movflags', '+faststart', out,
 ], { stdio: ['pipe', 'inherit', 'inherit'] });
+
+// Sin estos dos manejadores, un ffmpeg ausente o muerto a mitad da una excepción
+// sin contexto en vez de decir qué pasó (y en un render largo eso cuesta caro).
+ff.on('error', (err) => {
+  console.error(
+    err.code === 'ENOENT'
+      ? 'No encuentro ffmpeg en el PATH. Instálalo (6.1+) y vuelve a intentarlo.'
+      : `No pude lanzar ffmpeg: ${err.message}`,
+  );
+  process.exit(1);
+});
+ff.stdin.on('error', (err) => {
+  if (err.code === 'EPIPE') {
+    console.error('ffmpeg cerró la entrada antes de tiempo; mira su salida de error de arriba.');
+    process.exit(1);
+  }
+  throw err;
+});
 
 for (let f = 0; f < FRAMES; f++) {
   if (!ff.stdin.write(frame(f / FPS))) await new Promise(r => ff.stdin.once('drain', r));

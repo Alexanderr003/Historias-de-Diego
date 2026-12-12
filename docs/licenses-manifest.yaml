@@ -46,6 +46,11 @@ herramientas:
     licencia: GPL-3.0 o posterior
     uso: solo .mcp.json.example desactivado
     limites: ejecuta Python arbitrario; localhost; telemetría off; assets por proveedor
+  - nombre: DejaVu Sans (Bold)
+    repo: https://dejavu-fonts.github.io/
+    licencia: "licencia DejaVu Fonts (Bitstream Vera + Arev): libre, uso comercial permitido"
+    uso: rótulos quemados de packages/render-core/src/smoke.mjs (fuente del sistema, no se redistribuye)
+    limites: la licencia restringe renombrar la fuente y vender la fuente en sí; el vídeo renderizado no está afectado
   - nombre: prompt-packs
     repo: "yihui-dev/awesome-opus5-5-videos y joeseesun/opus-video-prompts"
     licencia: "de sus creadores / sin licencia"

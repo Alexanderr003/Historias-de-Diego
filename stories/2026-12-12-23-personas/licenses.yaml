@@ -1,0 +1,23 @@
+# Licencias de ESTA historia. Nada de terceros en el vídeo: todo se dibuja en código.
+assets:
+  - nombre: siluetas, calendario, cuerdas, curva, celdas y personaje Diego
+    origen: código propio (packages/render-core/src/lienzo.mjs + src/historia.mjs)
+    licencia: propio
+    credito_requerido: no
+  - nombre: DejaVu Sans Bold (rótulos quemados)
+    origen: fuente del sistema, no se redistribuye con el repo
+    licencia: "licencia DejaVu Fonts (Bitstream Vera + Arev): libre, uso comercial permitido"
+    credito_requerido: no
+audio: []   # el vídeo es mudo a propósito: sin música ni voz con derechos documentados todavía
+fuentes_datos:
+  - dato: P(n) y los valores 50,7 % / 90,3 % / 99,0 %
+    origen: cálculo propio reproducible en src/cumpleanos.mjs
+    referencia: https://mathworld.wolfram.com/BirthdayProblem.html
+  - dato: 253 parejas entre 23 personas
+    origen: C(23,2), calculado en src/cumpleanos.mjs
+  - dato: 538 de 1.000 clases con cumpleaños repetido
+    origen: simulación propia con semilla 20261212 en src/cumpleanos.mjs
+no_usado:
+  - Clawd (personaje de Anthropic)
+  - fuente Patch Pixel de vendor/pixelfx (all rights reserved)
+  - prompts, vídeos o guías de los repos de referencia

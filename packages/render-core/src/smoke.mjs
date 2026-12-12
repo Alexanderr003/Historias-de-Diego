@@ -1,10 +1,11 @@
 // Prueba de humo determinista: canvas por software 1080x1920, 6 s a 30 fps,
 // frames RGB crudos a ffmpeg -> MP4 H.264 con texto (drawtext).
 // La animación es función pura de t con semilla fija: mismo código, mismo MP4.
-import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { resolverFuente } from './fuente.mjs';
 
 const W = 1080, H = 1920, FPS = 30, DUR = 6, FRAMES = FPS * DUR;
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -73,28 +74,6 @@ function frame(t) {
   return buf;
 }
 
-// Fuente de los rótulos: no cablear una ruta de distro concreta, o el render
-// falla en macOS u otra distro. Se prueba una lista y, si falla, fc-match.
-// DejaVu Sans (Bitstream Vera + Arev) está registrada en docs/licenses-manifest.yaml.
-function resolverFuente() {
-  if (process.env.HISTORIAS_FONT) return process.env.HISTORIAS_FONT;
-  const candidatas = [
-    '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',
-    '/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf',
-    '/usr/share/fonts/TTF/DejaVuSans-Bold.ttf',
-    '/opt/homebrew/share/fonts/DejaVuSans-Bold.ttf',
-    '/Library/Fonts/DejaVuSans-Bold.ttf',
-    '/System/Library/Fonts/Supplemental/Arial Bold.ttf',
-  ];
-  for (const ruta of candidatas) if (existsSync(ruta)) return ruta;
-  const fc = spawnSync('fc-match', ['-f', '%{file}', 'DejaVu Sans:bold'], { encoding: 'utf8' });
-  if (fc.status === 0 && fc.stdout && existsSync(fc.stdout.trim())) return fc.stdout.trim();
-  console.error(
-    'No encuentro una fuente para los rótulos. Instala DejaVu (Debian/Ubuntu: fonts-dejavu-core;\n' +
-    'macOS con Homebrew: brew install font-dejavu) o pasa la ruta en HISTORIAS_FONT.',
-  );
-  process.exit(1);
-}
 const font = resolverFuente();
 const draw = [
   `drawtext=fontfile=${font}:text='Historias de Diego':fontsize=96:fontcolor=white:borderw=3:bordercolor=black@0.55:x=(w-text_w)/2:y=1180:alpha='min(1,max(0,(t-0.4)/0.8))'`,

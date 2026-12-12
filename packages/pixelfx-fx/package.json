@@ -1,0 +1,7 @@
+{
+  "name": "@historias/pixelfx-fx",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Efectos PixelFX (MIT) desde vendor/pixelfx, commit fijado; sin fuente Patch Pixel"
+}

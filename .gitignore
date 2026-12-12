@@ -1,0 +1,13 @@
+node_modules/
+vendor/
+renders/
+stories/*/renders/
+.env
+.env.*
+!.env.example
+.claude/skills/
+*.mp4
+.DS_Store
+__pycache__/
+.venv/
+.mcp.json

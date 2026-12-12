@@ -1,0 +1,38 @@
+{
+  "_nota": "Commits fijados de skills/repos externos clonados en vendor/ (gitignored). Actualizar solo tras revisar el diff y en PR aparte.",
+  "vendor": [
+    {
+      "name": "lemo-opuscar",
+      "repo": "https://github.com/lemomo-ai/lemo-opuscar.git",
+      "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+      "commit_note": "clonado y verificado 2026-12-12 con npm run setup:vendor",
+      "license": "código MIT; guías CC BY-NC 4.0 sin redistribución",
+      "skill_path": null,
+      "purpose": "99 estilos de film para Claude Code"
+    },
+    {
+      "name": "video-shotcraft",
+      "repo": "https://github.com/Vincentwei1021/video-shotcraft.git",
+      "commit": "24243efc76d8b73f5d21345f3bd077eb68ad7777",
+      "license": "Apache-2.0",
+      "skill_path": ".",
+      "purpose": "skill de promos Remotion (124 planos)"
+    },
+    {
+      "name": "ClaudeAnimationBase",
+      "repo": "https://github.com/JohnHeibel/ClaudeAnimationBase.git",
+      "commit": "0ac8bf2b31942376cb6b8c4074715595d512acd2",
+      "license": "MIT (Clawd de Anthropic, no usar)",
+      "skill_path": null,
+      "purpose": "solo estudio; personaje propio Diego"
+    },
+    {
+      "name": "pixelfx",
+      "repo": "https://github.com/patch-gg/pixelfx.git",
+      "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
+      "license": "MIT (excepto fuente Patch Pixel)",
+      "skill_path": "skills/pixelfx",
+      "purpose": "244 efectos pixel art + skill"
+    }
+  ]
+}

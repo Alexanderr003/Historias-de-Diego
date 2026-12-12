@@ -1,0 +1,53 @@
+# Manifiesto de licencias: qué se usa, dónde y con qué límites.
+# Actualizar en el mismo PR que añada o actualice una herramienta.
+herramientas:
+  - nombre: three
+    repo: https://github.com/mrdoob/three.js
+    licencia: MIT
+    uso: dependencia npm (packages/three-scenes), versión exacta
+    limites: no copiar assets de examples/ sin revisar su licencia
+  - nombre: "@react-three/fiber + @react-three/rapier + @react-three/postprocessing"
+    repo: https://github.com/pmndrs/react-three-rapier
+    licencia: MIT
+    uso: dependencias npm fase 2 (React 19, fiber v9)
+    limites: timestep/semilla fijos para renders reproducibles
+  - nombre: pixelfx
+    repo: https://github.com/patch-gg/pixelfx
+    licencia: MIT
+    uso: efectos pixel art, commit fijado en tools/vendor.lock.json
+    limites: NO usar la fuente Patch Pixel (gallery/fonts, fuera de MIT)
+  - nombre: lemo-opuscar
+    repo: https://github.com/lemomo-ai/lemo-opuscar
+    licencia: "código MIT; guías CC BY-NC 4.0 con permiso de películas comerciales; demos CC BY 4.0"
+    uso: skill en vendor/ gitignored
+    limites: no redistribuir STYLE.md ni narraciones de demos; no commitear vendor/
+  - nombre: video-shotcraft
+    repo: https://github.com/Vincentwei1021/video-shotcraft
+    licencia: Apache-2.0 (SFX/BGM con licencia por archivo)
+    uso: skill en vendor/ gitignored
+    limites: manifiesto/créditos de audio; sin publicador automático
+  - nombre: ClaudeAnimationBase
+    repo: https://github.com/JohnHeibel/ClaudeAnimationBase
+    licencia: MIT (personaje Clawd de Anthropic, no licenciado)
+    uso: solo estudio en vendor/ gitignored
+    limites: nunca Clawd como protagonista; personaje propio Diego
+  - nombre: librosa
+    repo: https://github.com/librosa/librosa
+    licencia: ISC
+    uso: Python fase 2, aún no instalada
+    limites: la música analizada conserva sus derechos
+  - nombre: manim
+    repo: https://github.com/3b1b/manim
+    licencia: MIT
+    uso: EXTRA fase 3 opcional (no del reel), no instalada
+    limites: elegir Community o GL, no mezclar entornos
+  - nombre: mcp-for-blender
+    repo: https://github.com/ahujasid/mcp-for-blender
+    licencia: GPL-3.0 o posterior
+    uso: solo .mcp.json.example desactivado
+    limites: ejecuta Python arbitrario; localhost; telemetría off; assets por proveedor
+  - nombre: prompt-packs
+    repo: "yihui-dev/awesome-opus5-5-videos y joeseesun/opus-video-prompts"
+    licencia: "de sus creadores / sin licencia"
+    uso: solo referencia enlazada en docs/references.md
+    limites: no copiar prompts ni vídeos

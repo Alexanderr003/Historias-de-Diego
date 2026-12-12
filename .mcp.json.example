@@ -1,0 +1,15 @@
+{
+  "_nota": "DESACTIVADO a propósito. MCP for Blender (GPL-3.0+) ejecuta Python arbitrario dentro de Blender. Solo activar en local con Blender instalado, aprobación de Alexander y telemetría desactivada. Copiar a .mcp.json (gitignored vía .env? no: añadir a .gitignore local) solo entonces.",
+  "mcpServers": {
+    "blender": {
+      "command": "uvx",
+      "args": [
+        "mcp-for-blender"
+      ],
+      "env": {
+        "DISABLE_TELEMETRY": "true"
+      },
+      "_disabled": true
+    }
+  }
+}

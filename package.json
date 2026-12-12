@@ -1,0 +1,17 @@
+{
+  "name": "historias-de-diego",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Historias y vídeos educativos animados en código para redes sociales (Alexander + Diego + Claude)",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "setup:vendor": "bash tools/setup-vendor.sh",
+    "smoke": "node packages/render-core/src/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

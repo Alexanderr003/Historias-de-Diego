@@ -1,0 +1,7 @@
+{
+  "name": "@historias/render-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Render determinista frame a frame + ffmpeg (sin dependencias)"
+}

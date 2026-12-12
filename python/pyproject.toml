@@ -1,0 +1,13 @@
+# Entorno Python fase 2/3. NO instalado en el scaffold: librosa arrastra
+# numpy/scipy/numba/scikit-learn. Instalar con uv y generar uv.lock entonces:
+#   cd python && uv sync
+[project]
+name = "historias-de-diego-python"
+version = "0.1.0"
+description = "Análisis de audio (librosa) y, en fase 3 opcional, Manim"
+requires-python = ">=3.12"
+dependencies = [
+    "librosa==1.0.1",
+]
+# Manim (extra, no del reel) queda fuera a propósito: elegir Manim Community
+# (pip: manim) o ManimGL (pip: manimgl), no mezclar. Ver docs/tools.md.

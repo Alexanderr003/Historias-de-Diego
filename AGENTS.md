@@ -25,6 +25,7 @@ Este archivo es la fuente de verdad del flujo para Diego (Muse), Claude (Claude 
 - Prompt packs (awesome-opus5-5-videos, opus-video-prompts): **solo referencia enlazada**. No copiar prompts ni vídeos; inspiración de técnicas y prompts propios.
 - ClaudeAnimationBase: MIT, pero el personaje Clawd es de Anthropic: solo estudio en `vendor/`; el personaje propio es Diego (`packages/character-diego`).
 - PixelFX: MIT; **no usar** la fuente Patch Pixel (`gallery/fonts`, fuera de la licencia).
+- La fuente Patch Pixel (`vendor/pixelfx/gallery/fonts/PatchPixel-Regular.woff2`) es «all rights reserved» de Patch y está presente en el clon: no referenciarla en ningún render. `npm run qa` falla si aparece en el `src/` de una historia.
 - Video ShotCraft: Apache-2.0; SFX/BGM con licencia por archivo: manifiesto y créditos obligatorios. Remotion: gratis para individuos/equipos de hasta 3 personas.
 - Música y voz: solo audio propio, CC0 o licencia comercial documentada. TTS con términos que permitan uso comercial.
 - Blender MCP (GPL-3.0+): solo configuración de ejemplo desactivada; uso local, telemetría off.
@@ -34,6 +35,8 @@ Este archivo es la fuente de verdad del flujo para Diego (Muse), Claude (Claude 
 - Skills = instrucciones + scripts que un agente ejecuta: commits fijados en `tools/vendor.lock.json`, revisar diffs antes de actualizar, **sin auto-update**, nada de `curl | sh` ni `npx` sin fijar versión.
 - Claves API fuera del repo (`.env` gitignored y denegado en `.claude/settings.json`). Nunca pedir ni pegar credenciales en issues/PRs/chat.
 - No ejecutar instaladores de terceros que descarguen cosas sin revisar antes qué hacen.
+- Antes de enlazar una skill de terceros a `.claude/skills/`, leer su `SKILL.md` completo y anotar en el PR qué rutas de red, publicación o instalación propone. Enlazar solo el subárbol necesario, nunca la raíz del repo. `npm run audit:skills` lista lo que hay enlazado y avisa de esas rutas.
+- Ninguna skill publica: el publicador de Video ShotCraft (Upload-Post) y el de PixelFX (`pch publish`) están denegados en `.claude/settings.json` y no se usan. La publicación es manual, vídeo a vídeo, con el texto exacto aprobado por Alexander.
 - Blender MCP ejecuta Python arbitrario: solo localhost, nunca expuesto a internet, fase tardía.
 
 ## Convenciones

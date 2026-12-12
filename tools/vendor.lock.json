@@ -7,7 +7,7 @@
       "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
       "commit_note": "clonado y verificado 2026-12-12 con npm run setup:vendor",
       "license": "código MIT; guías CC BY-NC 4.0 sin redistribución",
-      "skill_path": null,
+      "skill_path": "plugin/skills/lemo-opuscar",
       "purpose": "99 estilos de film para Claude Code"
     },
     {

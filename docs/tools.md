@@ -34,7 +34,7 @@ Detalle y propuestas en `docs/revision-scaffold-2026-12-12.md`. Lo que cambia re
 
 - **Verificado de punta a punta**: `npm ci` (57 paquetes), `three` 187 carga en Node, los 4 commits de vendor se fijan, `npm run smoke` da 1080x1920 / 180 frames / 6,000 s / h264 yuv420p en 3 s, y dos renders seguidos son **byte a byte idénticos** (mismo sha256) con el mismo ffmpeg.
 - **Entorno probado**: Node 22.23.5, npm 10.9.9, **ffmpeg 6.1.1** (el README pedía 7+ sin necesitarlo), Python 3.13.
-- **La skill de Lemo Opuscar no se enlaza**: `skill_path` es `null` en el lockfile, pero existe en `vendor/lemo-opuscar/plugin/skills/lemo-opuscar/SKILL.md` (y se distribuye como plugin, con 101 estilos en `styles/`). La fase 1 la necesita; el cambio de `skill_path` está propuesto, no aplicado.
+- **La skill de Lemo Opuscar se enlaza desde el lockfile** (decisión de Alexander, 2026-12-12): `skill_path` es `plugin/skills/lemo-opuscar` en `tools/vendor.lock.json`, con el commit fijado y sin plugin de marketplace ni auto-update; `npm run setup:vendor` la enlaza en `.claude/skills/lemo-opuscar`.
 - **Chromium sí está disponible** en sesiones de Claude Code en la nube (`/opt/pw-browsers/`), con Playwright compatible: la captura headless de Three.js se puede prototipar sin instalar nada.
 - **`vendor/` pesa 400 MB** (lemo-opuscar 257 MB, video-shotcraft 102 MB): `--filter=blob:none` no ahorra nada porque el checkout trae todos los blobs. Propuesta de `sparse-checkout` en la revisión.
 - **Las dos skills enlazadas proponen rutas que AGENTS.md prohíbe** (publicador de Upload-Post en ShotCraft, `curl | sh` + `pch publish` en PixelFX). Denegadas en `.claude/settings.json` y vigiladas por `npm run audit:skills`, que corre al final de `setup:vendor`.
